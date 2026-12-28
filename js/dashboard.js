@@ -115,7 +115,7 @@ function cargarHechasPorMes() {
     var base = 'edificios/' + window.edificioConfig.id + '/';
     var anio = new Date().getFullYear();
     var lecturas = [window.db.ref(base + 'ejecucion').once('value')].concat(ACTIVIDADES_PAT.map(function(act) {
-        return window.db.ref(base + NODOS_ACTIVIDAD[act.id]).once('value');
+        return window.db.ref(SSTPublico.ruta(window.edificioConfig.id, NODOS_ACTIVIDAD[act.id])).once('value');
     }));
     return Promise.all(lecturas).then(function(snaps) {
         var ej = snaps[0].val() || {};
